@@ -15,18 +15,24 @@ Files:
 - `VoiceRiders-Project-Manual-EN-HI.pdf` — print copy (A4, headers/page numbers
   updated in Word).
 
+The team table uses one merged **Joint contribution** cell in both languages
+("All four members worked together on every part — …"), not individual rows.
+
 ## Fill before printing
 
 Search for square brackets and replace:
 
 - `[Name 1]` … `[Name 4]`, `[Roll number]`
-- `[Team number]`
+- `[Team number]` (the generator uses `Team 2`; change if yours differs)
 - `[Course code]`, `Section [X]`
 - `[Faculty name]`
 - `[Team contact email]`
 
-The team table already lists suggested contributions; adjust them to match who
-did what. Everything else is written for this project.
+> **Filled copy:** this folder holds the blank template. The submitted copy with
+> the team's names, course and faculty is kept as
+> `VoiceRiders-Project-Manual-EN-HI.docx` in the project root. Regenerating from
+> the script resets the bracketed fields, so edit the DOCX directly after
+> filling it.
 
 ## Regenerate
 

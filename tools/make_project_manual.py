@@ -37,6 +37,18 @@ ACCENT = RGBColor(0x0E, 0x6D, 0xA8)
 HINDI_FONT = "Nirmala UI"
 ENGLISH_FONT = "Calibri"
 
+TEAM_NAME = "Neural Nomads"
+TEAM_NUMBER = "Team 2"
+
+JOINT_EN = (
+    "All four members worked together on every part: problem framing, NLP pipeline and model "
+    "training, Android voice module, Spotify integration, UI/UX, testing and documentation."
+)
+JOINT_HI = (
+    "चारों सदस्यों ने हर भाग पर मिलकर काम किया — समस्या की पहचान, NLP प्रक्रिया और मॉडल "
+    "प्रशिक्षण, Android वॉइस मॉड्यूल, Spotify एकीकरण, UI/UX, परीक्षण और दस्तावेज़ीकरण।"
+)
+
 
 # --------------------------------------------------------------------------- #
 # low-level helpers
@@ -280,7 +292,7 @@ def setup_document() -> Document:
     hp.paragraph_format.tab_stops.add_tab_stop(Cm(17.0), alignment=2)  # right
     r1 = hp.add_run("VoiceRiders  ·  User Manual")
     set_run_font(r1, ENGLISH_FONT, 8.5, color=MUTED)
-    r2 = hp.add_run("\tTeam VoiceRiders  ·  Version 1.0")
+    r2 = hp.add_run(f"\t{TEAM_NAME}  ·  Version 1.0")
     set_run_font(r2, ENGLISH_FONT, 8.5, color=MUTED)
     # border under the header
     ppr = hp._p.get_or_add_pPr()
@@ -341,10 +353,10 @@ def title_page_en(doc: Document) -> None:
 
     make_table(doc,
                ["Team name", "Team number"],
-               [["VoiceRiders", "[Team number]"]],
+               [[TEAM_NAME, TEAM_NUMBER]],
                [9.0, 8.0], font_size=8.6)
 
-    make_table(doc,
+    team = make_table(doc,
                ["Team member", "Roll number / ID", "Project contribution"],
                [
                    ["[Name 1]", "[Roll number]", "Voice front-end: VAD, on-device Whisper ASR, Ride Mode"],
@@ -353,6 +365,13 @@ def title_page_en(doc: Document) -> None:
                    ["[Name 4]", "[Roll number]", "UI/UX, onboarding, testing, documentation and presentation"],
                ],
                [4.2, 3.6, 9.2], font_size=8.4)
+    team.cell(0, 2).text = ""
+    run = team.cell(0, 2).paragraphs[0].add_run("Joint contribution")
+    set_run_font(run, ENGLISH_FONT, 8.4, bold=True)
+    merged = team.cell(1, 2).merge(team.cell(4, 2))
+    merged.text = ""
+    run = merged.paragraphs[0].add_run(JOINT_EN)
+    set_run_font(run, ENGLISH_FONT, 8.4)
 
     make_table(doc,
                ["Course and section", "Department / institution"],
@@ -400,10 +419,10 @@ def title_page_hi(doc: Document) -> None:
 
     make_table(doc,
                ["टीम का नाम", "टीम संख्या"],
-               [["VoiceRiders", "[टीम संख्या]"]],
+               [[TEAM_NAME, TEAM_NUMBER]],
                [9.0, 8.0], hindi=True, font_size=8.6)
 
-    make_table(doc,
+    team = make_table(doc,
                ["टीम सदस्य", "रोल नंबर / आईडी", "परियोजना में योगदान"],
                [
                    ["[नाम 1]", "[रोल नंबर]", "वॉइस फ्रंट-एंड: VAD, डिवाइस पर Whisper ASR, Ride Mode"],
@@ -412,6 +431,13 @@ def title_page_hi(doc: Document) -> None:
                    ["[नाम 4]", "[रोल नंबर]", "UI/UX, ऑनबोर्डिंग, परीक्षण, दस्तावेज़ और प्रस्तुति"],
                ],
                [4.2, 3.6, 9.2], hindi=True, font_size=8.4)
+    team.cell(0, 2).text = ""
+    run = team.cell(0, 2).paragraphs[0].add_run("संयुक्त योगदान")
+    set_run_font(run, HINDI_FONT, 8.4, bold=True)
+    merged = team.cell(1, 2).merge(team.cell(4, 2))
+    merged.text = ""
+    run = merged.paragraphs[0].add_run(JOINT_HI)
+    set_run_font(run, HINDI_FONT, 8.4)
 
     make_table(doc,
                ["पाठ्यक्रम और वर्ग", "विभाग / संस्थान"],
