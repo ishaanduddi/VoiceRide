@@ -57,9 +57,28 @@ TITLE = "VoiceRiders: Noise-Robust, Hands-Free Voice Control of Music Playback f
 SHORT_TITLE = "VoiceRiders"
 TEAM_NAME = "Neural Nomads"
 TEAM_NUMBER = "Team 2"
-MEMBERS = [("[Register Number 1]", "[Student Name 1]"), ("[Register Number 2]", "[Student Name 2]"),
-           ("[Register Number 3]", "[Student Name 3]"), ("[Register Number 4]", "[Student Name 4]")]
+MEMBERS = [("BL.SC.U4CSE24015", "Ishaan Balakrishna Duddi"), ("BL.SC.U4CSE24028", "MD Thejas"),
+           ("BL.SC.U4CSE24033", "Padmanabhuni Jai Abhinav"), ("BL.SC.U4CSE24040", "Praveen Raj S")]
+COURSE_CODE = "23CSE471"
+COURSE_TITLE = "Natural Language Processing"
+SECTION = "CSE-A"
+FACULTY = ("Nandu C Nair", "Aniket")
+FACULTY_TEXT = " and ".join(FACULTY)
+SCHOOL = "Amrita School of Computing, Bengaluru"
+DEGREE = "Computer Science and Engineering"
 
+SCREENSHOTS_DIR = os.path.join(ROOT, "docs", "screenshots")
+SCREENSHOTS = [
+    ("onboarding_setup.jpg", "First-run setup: Spotify connected, speech model downloaded"),
+    ("home.jpg", "Home: Spotify Premium connected, playlist selected, Adaptive Audio, Start Ride Mode"),
+    ("ride_listening.jpg", "Ride Mode listening, before a command"),
+    ("ride_microphone.jpg", "Ride Mode microphone diagnostics: level, adaptive noise floor, VAD state"),
+    ("ride_success_card.jpg", "Executed command: “play one name” → PLAY_SONG, confidence 0.60, execute"),
+    ("ride_playing.jpg", "Result: One Name (From “Jailer 2”) playing on the phone"),
+    ("ride_rejected_noise.jpg", "Rejected input: music/noise only → UNKNOWN, confidence 0.19, reject"),
+    ("settings_recognition.jpg", "Settings: spoken feedback, confidence threshold, microphone choice"),
+    ("settings_speech_updates.jpg", "Settings: on-device Whisper model, app updates, configuration"),
+]
 EXP = json.load(open(os.path.join(ASSETS, "experiments.json"), encoding="utf-8"))
 COMMITTED = json.load(open(os.path.join(ROOT, "ml", "metrics", "intent_metrics.json"), encoding="utf-8"))
 WER = json.load(open(os.path.join(ROOT, "ml", "metrics", "asr_wer.json"), encoding="utf-8"))
@@ -573,8 +592,8 @@ def cover(r: Report):
     p = r.p("", after=0)
     r.p(TITLE, size=18, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=24, spacing=1.2)
     r.p("A PROJECT REPORT for", size=13, align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
-    r.p("Course Code: [Course Code]", size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
-    r.p("Course Title: [Course Title]", size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=24)
+    r.p(f"Course Code: {COURSE_CODE}", size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
+    r.p(f"Course Title: {COURSE_TITLE} (Section {SECTION})", size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=24)
     r.p("Submitted by", size=12, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)
     t = r.doc.add_table(rows=1, cols=2)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -596,10 +615,10 @@ def cover(r: Report):
         after=18)
     r.p("in partial fulfillment for the award of the degree of", size=12, italic=True,
         align=WD_ALIGN_PARAGRAPH.CENTER, after=10)
-    for line in ("BACHELOR OF TECHNOLOGY", "IN", "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE"):
+    for line in ("BACHELOR OF TECHNOLOGY", "IN", DEGREE.upper()):
         r.p(line, size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
     r.p("", after=6)
-    for line in ("AMRITA SCHOOL OF ARTIFICIAL INTELLIGENCE, BENGALURU", "AMRITA VISHWA VIDYAPEETHAM",
+    for line in (SCHOOL.upper(), "AMRITA VISHWA VIDYAPEETHAM",
                  "BENGALURU 560 035"):
         r.p(line, size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
     r.p("December 2026", size=13, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, before=8)
@@ -609,26 +628,27 @@ def cover(r: Report):
 def front_matter(r: Report):
     # Certificate
     r.unnumbered_heading("CERTIFICATE")
-    r.p("AMRITA SCHOOL OF ARTIFICIAL INTELLIGENCE, BENGALURU", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
+    r.p(SCHOOL.upper(), bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
         after=2)
     r.p("AMRITA VISHWA VIDYAPEETHAM", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=18)
     names = ", ".join(f"{n} ({reg})" for reg, n in MEMBERS)
     r.p(f"This is to certify that the project report entitled **“{TITLE}”** submitted by {names} "
-        "in partial fulfillment of the requirements for the course **[Course Code] – [Course Title]** of "
-        "the degree of Bachelor of Technology in Artificial Intelligence and Data Science is a bona fide "
-        "record of the work carried out by them under my guidance and supervision at Amrita School of "
-        "Artificial Intelligence, Bengaluru, during the academic year 2026–2027.", indent_first=True)
+        f"in partial fulfillment of the requirements for the course **{COURSE_CODE} – {COURSE_TITLE}** of "
+        f"the degree of Bachelor of Technology in {DEGREE} is a bona fide record of the work carried out by "
+        f"them under our guidance and supervision at {SCHOOL}, during the academic year 2026–2027.",
+        indent_first=True)
     r.p("", after=60)
-    t = r.doc.add_table(rows=3, cols=2)
+    t = r.doc.add_table(rows=2, cols=3)
     no_borders(t)
-    left = ["[Faculty Name]", "Course Faculty", "[Designation], [Department]"]
-    right = ["[Chairperson Name]", "Chairperson", "[Department]"]
-    for i in range(3):
-        for j, col in enumerate((left, right)):
+    blocks = [(FACULTY[0], "Course Faculty"), (FACULTY[1], "Course Faculty"),
+              ("____________________", "Chairperson, Dept. of CSE")]
+    aligns = (WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT)
+    for j, block in enumerate(blocks):
+        for i in range(2):
             c = t.rows[i].cells[j]
             c.text = ""
-            c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.RIGHT
-            set_font(c.paragraphs[0].add_run(col[i]), size=12, bold=(i == 0))
+            c.paragraphs[0].alignment = aligns[j]
+            set_font(c.paragraphs[0].add_run(block[i]), size=12, bold=(i == 0))
     r.p("", after=40)
     r.p("Evaluated on: ____________________", after=30)
     t = r.doc.add_table(rows=1, cols=2)
@@ -641,10 +661,10 @@ def front_matter(r: Report):
 
     # Declaration
     r.unnumbered_heading("DECLARATION")
-    r.p(f"We hereby declare that the project report entitled **“{TITLE}”** submitted to Amrita "
-        "School of Artificial Intelligence, Bengaluru, Amrita Vishwa Vidyapeetham, in partial fulfillment of "
-        "the requirements for the course [Course Code] – [Course Title], is a record of original work "
-        "carried out by us under the guidance of [Faculty Name]. The software, experiments and results "
+    r.p(f"We hereby declare that the project report entitled **“{TITLE}”** submitted to {SCHOOL}, "
+        f"Amrita Vishwa Vidyapeetham, in partial fulfillment of the requirements for the course "
+        f"{COURSE_CODE} – {COURSE_TITLE}, is a record of original work carried out by us under the "
+        f"guidance of {FACULTY_TEXT}. The software, experiments and results "
         "reported here were produced by us; all external sources, libraries, datasets and published works "
         "used are acknowledged and cited in the References. This report has not been submitted, in part or "
         "in full, for the award of any other degree, diploma or course credit.", indent_first=True)
@@ -667,10 +687,10 @@ def front_matter(r: Report):
     # Acknowledgement
     r.unnumbered_heading("ACKNOWLEDGEMENT")
     r.body(
-        "We express our sincere gratitude to the leadership of Amrita Vishwa Vidyapeetham and of Amrita "
-        "School of Artificial Intelligence, Bengaluru, for providing the academic environment and resources "
+        f"We express our sincere gratitude to the leadership of Amrita Vishwa Vidyapeetham and of {SCHOOL}, "
+        "for providing the academic environment and resources "
         "that made this project possible.",
-        "We are deeply thankful to our course faculty, [Faculty Name], for the guidance, technical feedback "
+        f"We are deeply thankful to our course faculty, {FACULTY_TEXT}, for the guidance, technical feedback "
         "and encouragement given throughout the project, and in particular for pushing us to measure the "
         "system honestly rather than demonstrate it only on favourable inputs.",
         "We thank the Chairperson and the faculty members of the department for their support, and our "
@@ -2101,37 +2121,49 @@ def appendices(r: Report):
 
     # D
     r.unnumbered_heading("APPENDIX D – SAMPLE EXECUTION OUTPUTS AND SCREENSHOTS")
-    t = r.doc.add_table(rows=2, cols=2)
+    r.p("The screenshots below were captured on an Android phone (model I2221) running the release build "
+        "(v1.0.5) with on-device Whisper base.en. They are unedited device screenshots.", size=11)
+    shots = [(f, c) for f, c in SCREENSHOTS if os.path.exists(os.path.join(SCREENSHOTS_DIR, f))]
+    per_row = 3
+    rows = (len(shots) + per_row - 1) // per_row
+    t = r.doc.add_table(rows=rows, cols=per_row)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
     no_borders(t)
-    shots = [("fig_setup.png", "Setup: Spotify sign-in and speech-model download"),
-             ("fig_home.png", "Home screen with Ride Mode entry"),
-             ("fig_ride_listen.png", "Ride Mode listening (VAD active)"),
-             ("fig_ride_result.png", "Ride Mode after an executed command")]
     for idx, (fn, cap) in enumerate(shots):
-        cell = t.rows[idx // 2].cells[idx % 2]
-        cell.width = Cm(8.0)
+        cell = t.rows[idx // per_row].cells[idx % per_row]
+        cell.width = Cm(5.3)
         para = cell.paragraphs[0]
         para.alignment = WD_ALIGN_PARAGRAPH.CENTER
         para.paragraph_format.line_spacing = 1.0
-        para.add_run().add_picture(os.path.join(MANUAL_ASSETS, fn), height=Cm(9.0))
+        para.add_run().add_picture(os.path.join(SCREENSHOTS_DIR, fn), height=Cm(9.2))
         cp = cell.add_paragraph(style="Caption")
         cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        set_font(cp.add_run("Figure "), size=10, bold=True)
-        field_run(cp, "SEQ Figure \\* ARABIC", size=10, bold=True)
-        set_font(cp.add_run(f": {cap}"), size=10, bold=True)
-    r.figure(os.path.join(MANUAL_ASSETS, "fig_intent.png"), 10.0,
-             "“Last command” card: ASR transcript, intent, confidence and decision")
-    r.p("Sample developer-log trace for one utterance (format of the [VoiceRiders:…] logger; values "
-        "illustrative of the reasons the confidence engine records):", size=11)
+        set_font(cp.add_run("Figure "), size=9.5, bold=True)
+        field_run(cp, "SEQ Figure \\* ARABIC", size=9.5, bold=True)
+        set_font(cp.add_run(f": {cap}"), size=9.5, bold=True)
+    for row in t.rows:
+        trpr = row._tr.get_or_add_trPr()
+        cant = OxmlElement("w:cantSplit")
+        cant.set(qn("w:val"), "true")
+        trpr.append(cant)
+    r.p("Device log for consecutive utterances in Ride Mode, captured with adb logcat on 23 November 2026 "
+        "(timestamps and process prefix trimmed). Two commands execute; a click picked up by the microphone "
+        "is transcribed as “(click)”, scores 0.50 and is rejected:", size=11, before=6)
     r.code(
-        "[VoiceRiders:voice:vad]  speech-start  dbfs=-31.2 noiseFloor=-44.8\n"
-        "[VoiceRiders:voice:vad]  speech-end    durationMs=1260\n"
-        "[VoiceRiders:voice:asr]  whisper text=\"decrese volum\" latencyMs=...\n"
-        "[VoiceRiders:nlp]        normalized=\"decrease volume\"\n"
-        "[VoiceRiders:nlp]        intent=DECREASE_VOLUME (hybrid, p=0.66)\n"
-        "[VoiceRiders:nlp]        fuzzy=0.93 asr=0.80 context=1.00\n"
-        "[VoiceRiders:nlp]        final=0.79 -> execute\n"
-        "[VoiceRiders:spotify]    PUT /me/player/volume?volume_percent=45  204", size=8)
+        "01:18:40.129 [voice:asr:on-device] \"increase volume.\" (1494 ms, 25600 samples)\n"
+        "01:18:40.158 [voice:controller] \"increase volume.\" -> INCREASE_VOLUME (0.89, execute)\n"
+        "             intent=INCREASE_VOLUME (hybrid, p=0.87) | fuzzy=1.00 asr=0.75 context=1.00\n"
+        "             final=0.89 -> execute\n"
+        "01:18:47.496 [voice:asr:on-device] \"decrease volume.\" (1560 ms, 27200 samples)\n"
+        "01:18:47.520 [voice:controller] \"decrease volume.\" -> DECREASE_VOLUME (0.90, execute)\n"
+        "             intent=DECREASE_VOLUME (hybrid, p=0.89) | fuzzy=1.00 asr=0.75 context=1.00\n"
+        "             final=0.90 -> execute\n"
+        "01:18:54.358 [voice:asr:on-device] \"(click)\" (1526 ms, 17600 samples)\n"
+        "01:18:54.369 [voice:controller] \"(click)\" -> RESUME (0.50, reject)\n"
+        "             playback is already running | intent=RESUME (hybrid, p=0.29)\n"
+        "             fuzzy=0.59 asr=0.75 context=0.75 | final=0.50 -> reject", size=7.8)
+    r.p("The log also gives a measured ASR latency: about 1.5 s per utterance for Whisper base.en on this "
+        "phone, for utterances of 1.1–2.8 s of audio.", size=11)
 
     # E
     r.unnumbered_heading("APPENDIX E – INDIVIDUAL CONTRIBUTIONS OF TEAM MEMBERS")
