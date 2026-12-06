@@ -35,9 +35,9 @@ export default function HomeScreen() {
     session.status === 'connected' ? 'success' : session.status === 'connecting' ? 'warning' : 'neutral';
   const sessionLabel =
     session.status === 'connected'
-      ? `Connected${session.displayName ? ` Â· ${session.displayName}` : ''}`
+      ? `Connected${session.displayName ? ` · ${session.displayName}` : ''}`
       : session.status === 'connecting'
-        ? 'Connectingâ€¦'
+        ? 'Connecting…'
         : 'Not connected';
 
   return (
@@ -65,7 +65,7 @@ export default function HomeScreen() {
 
       <Card
         title="Selected playlist"
-        subtitle="Optional. You can also just say â€œplay believerâ€ â€” any song on Spotify."
+        subtitle="Optional. You can also just say “play believer” — any song on Spotify."
       >
         <Text style={styles.playlistName}>
           {library.selectedPlaylistName ?? 'No playlist selected yet'}
